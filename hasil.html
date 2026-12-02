@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block title %}Pengajuan Terkirim - KosFinder{% endblock %}
+
+{% block isi %}
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="text-center mb-4">
+            <h1 class="h4 text-success">
+                Pengajuan Sewa Berhasil Dikirim
+            </h1>
+
+            <p class="text-muted">
+                Simpan kode booking berikut untuk mengetahui
+                informasi pengajuan sewa.
+            </p>
+
+            <p class="display-6 fw-bold text-primary">
+                {{ b.kode }}
+            </p>
+        </div>
+
+        <hr>
+
+        <h2 class="h5 mb-3">Detail Pengajuan</h2>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+
+                <tr>
+                    <th>Nama</th>
+                    <td>{{ b.nama }}</td>
+                </tr>
+
+                <tr>
+                    <th>Kamar</th>
+                    <td>{{ b.nomor }}</td>
+                </tr>
+
+                <tr>
+                    <th>Mulai sewa</th>
+                    <td>{{ b.mulai.strftime('%d-%m-%Y') }}</td>
+                </tr>
+
+                <tr>
+                    <th>Durasi sewa</th>
+                    <td>{{ b.durasi }} tahun</td>
+                </tr>
+
+                <tr>
+                    <th>Selesai sewa</th>
+                    <td>{{ b.selesai.strftime('%d-%m-%Y') }}</td>
+                </tr>
+
+                <tr>
+                    <th>Metode pembayaran</th>
+                    <td>{{ b.metode }}</td>
+                </tr>
+
+                <tr>
+                    <th>Status pengajuan</th>
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            {{ b.status }}
+                        </span>
+                    </td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="alert alert-info mt-3">
+            Pengajuan kamu sedang menunggu konfirmasi dari
+            pemilik Kos Jamali. Pengajuan belum berarti
+            penyewaan telah disetujui.
+        </div>
+
+        <a href="{{ url_for('katalog') }}"
+           class="btn btn-outline-primary">
+            Kembali ke Katalog
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

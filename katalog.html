@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+
+{% block title %}Katalog Kamar - KosFinder{% endblock %}
+
+{% block isi %}
+
+<!-- Banner Tampak Depan Kos Jamali -->
+<div class="mb-3">
+    <img
+        src="{{ url_for('static', filename='foto/tampak_depan.jpeg') }}"
+        alt="Tampak depan Kos Jamali"
+        class="img-fluid w-100 rounded"
+        style="max-height: 350px; object-fit: cover;"
+    >
+</div>
+
+<!-- Sambutan KosFinder -->
+<div class="mb-3">
+    <h1 class="h3">Selamat Datang di KosFinder</h1>
+    <p class="text-muted">
+        Temukan kamar kos di sekitar Universitas Malikussaleh
+        dengan mudah melalui KosFinder.
+    </p>
+</div>
+
+<!-- Spanduk Terima Kos -->
+<div class="mb-4">
+    <img
+        src="{{ url_for('static', filename='foto/banner_terimakos.jpeg') }}"
+        alt="Spanduk penerimaan penghuni kos"
+        class="img-fluid w-100 rounded"
+    >
+</div>
+
+<!-- Foto Area Lorong -->
+<div class="mb-4">
+    <img
+        src="{{ url_for('static', filename='foto/tampak_lorong.jpeg') }}"
+        alt="Area lorong Kos Jamali"
+        class="img-fluid w-100 rounded"
+        style="max-height: 300px; object-fit: cover;"
+    >
+    <p class="text-muted small mt-2">Area Lorong Kos Jamali</p>
+</div>
+
+<!-- Judul Katalog -->
+<h2 class="h4 mb-2">Katalog Kamar</h2>
+<p class="text-muted mb-4">
+    Pilih kamar kos yang ingin kamu lihat.
+</p>
+
+<!-- Filter Status Kamar -->
+<form class="card card-body mb-4" method="get" action="{{ url_for('katalog') }}">
+    <div class="row g-2 align-items-end">
+
+        <div class="col-12 col-md-9">
+            <label class="form-label small mb-1">
+                Filter status kamar
+            </label>
+
+            <select name="status" class="form-select">
+                <option value="">Semua status</option>
+
+                {% for s in ['Tersedia', 'Dipesan', 'Dihuni', 'Perbaikan'] %}
+                    <option value="{{ s }}" {% if f.status == s %}selected{% endif %}>
+                        {{ s }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-12 col-md-3 d-grid">
+            <button class="btn btn-primary" type="submit">
+                Cari Kamar
+            </button>
+        </div>
+
+    </div>
+</form>
+
+<!-- Daftar Kamar -->
+{% if kamar %}
+
+<div class="row g-3">
+
+    {% for k in kamar %}
+
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+
+            <div class="foto-kamar">
+                <img
+                    src="{{ url_for('static', filename='foto/kamar.jpeg') }}"
+                    alt="Foto kamar Kos Jamali"
+                    class="img-fluid w-100"
+                >
+            </div>
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+                    <h3 class="h5 mb-2">Kamar {{ k.nomor }}</h3>
+
+                    <span class="badge status-{{ k.status|lower }}">
+                        {{ k.status }}
+                    </span>
+                </div>
+
+                <p class="text-muted small mb-2">
+                    Kos Jamali
+                </p>
+
+                <p class="fw-bold text-primary mb-2">
+                    Penyewaan tahunan
+                </p>
+
+                <p class="small mb-0">
+                    Harga sewa dapat ditanyakan langsung kepada pemilik.
+                </p>
+
+            </div>
+
+            <div class="card-footer bg-white border-0 pb-3">
+                <a
+                    href="{{ url_for('detail', kamar_id=k.id) }}"
+                    class="btn btn-outline-primary w-100"
+                >
+                    Lihat Detail
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+    Belum ada data kamar yang tersedia atau tidak ada kamar
+    yang sesuai dengan filter.
+</div>
+
+{% endif %}
+
+{% endblock %}

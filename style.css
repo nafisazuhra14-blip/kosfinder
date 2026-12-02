@@ -1,0 +1,55 @@
+
+/* Area foto kamar pada katalog */
+.foto-kamar {
+    height: 180px;
+    background: #e9ecef;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.foto-kamar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Foto besar pada halaman detail */
+.foto-besar {
+    height: 280px;
+}
+
+/* Pengaturan seluruh foto di dalam card */
+.card img {
+    object-fit: cover;
+    display: block;
+}
+
+/* Ukuran foto galeri */
+.card .row img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Warna status kamar */
+.status-tersedia {
+    background: #198754;
+}
+
+.status-dipesan {
+    background: #fd7e14;
+}
+
+.status-dihuni {
+    background: #6c757d;
+}
+
+.status-perbaikan {
+    background: #dc3545;
+}

@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+
+{% block title %}Kamar {{ k.nomor }} - KosFinder{% endblock %}
+
+{% block isi %}
+
+<a href="{{ url_for('katalog') }}" class="small">
+    &larr; Kembali ke katalog
+</a>
+
+<div class="card mt-3">
+
+    <div class="card-body">
+
+        <!-- Judul Kamar -->
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <h1 class="h3">Kamar {{ k.nomor }}</h1>
+
+            <span class="badge fs-6 status-{{ k.status|lower }}">
+                {{ k.status }}
+            </span>
+        </div>
+
+        <!-- Galeri Kamar Pribadi -->
+        <h2 class="h5 mb-3">Foto Kamar</h2>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-12">
+                <img
+                    src="{{ url_for('static', filename='foto/kamar.jpeg') }}"
+                    class="img-fluid w-100 rounded"
+                    alt="Kamar tidur Kos Jamali"
+                    style="height: 280px; object-fit: cover;"
+                >
+            </div>
+
+            <div class="col-6">
+                <img
+                    src="{{ url_for('static', filename='foto/kamar-mandi.jpeg') }}"
+                    class="img-fluid w-100 rounded"
+                    alt="Kamar mandi pribadi"
+                    style="height: 200px; object-fit: cover;"
+                >
+                <p class="small mt-2">Kamar Mandi Pribadi</p>
+            </div>
+
+            <div class="col-6">
+                <img
+                    src="{{ url_for('static', filename='foto/dapur.jpeg') }}"
+                    class="img-fluid w-100 rounded"
+                    alt="Dapur pribadi"
+                    style="height: 200px; object-fit: cover;"
+                >
+                <p class="small mt-2">Dapur Pribadi</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Informasi Kamar -->
+        <h2 class="h5 mb-3">Informasi Kamar</h2>
+
+        <div class="table-responsive">
+            <table class="table table-sm">
+                <tr>
+                    <th>Sistem sewa</th>
+                    <td>Tahunan</td>
+                </tr>
+
+                <tr>
+                    <th>Harga sewa</th>
+                    <td>Hubungi pemilik</td>
+                </tr>
+
+                <tr>
+                    <th>Lokasi</th>
+                    <td>Sekitar 500 meter dari kampus UNIMAL</td>
+                </tr>
+
+                <tr>
+                    <th>Ketentuan penyewa</th>
+                    <td>Mahasiswi Universitas Malikussaleh</td>
+                </tr>
+
+                <tr>
+                    <th>Pembayaran</th>
+                    <td>Tunai atau transfer</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="alert alert-info">
+            Kos Jamali menyediakan penyewaan kamar khusus
+            mahasiswi Universitas Malikussaleh.
+            Informasi harga dapat ditanyakan langsung kepada pemilik kos.
+        </div>
+
+        <hr>
+
+        <!-- Fasilitas Umum -->
+        <h2 class="h5 mb-3">Fasilitas Umum Kos</h2>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-6 col-md-4">
+                <img
+                    src="{{ url_for('static', filename='foto/area_parkir.jpeg') }}"
+                    class="img-fluid w-100 rounded"
+                    alt="Area parkir"
+                    style="height: 180px; object-fit: cover;"
+                >
+                <p class="small mt-2">Area Parkir</p>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <img
+                    src="{{ url_for('static', filename='foto/cctv.jpeg') }}"
+                    class="img-fluid w-100 rounded"
+                    alt="CCTV"
+                    style="height: 180px; object-fit: cover;"
+                >
+                <p class="small mt-2">CCTV</p>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <img
+                    src="{{ url_for('static', filename='foto/kamar_mandi_umum.jpeg') }}"
+                    class="img-fluid w-100 rounded"
+                    alt="Kamar mandi umum"
+                    style="height: 180px; object-fit: cover;"
+                >
+                <p class="small mt-2">Kamar Mandi Umum</p>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <img
+                    src="{{ url_for('static', filename='foto/dapur_umun.jpeg') }}"
+                    class="img-fluid w-100 rounded"
+                    alt="Dapur umum"
+                    style="height: 180px; object-fit: cover;"
+                >
+                <p class="small mt-2">Dapur Umum</p>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <img
+                    src="{{ url_for('static', filename='foto/wifi.jpeg') }}"
+                    class="img-fluid w-100 rounded"
+                    alt="WiFi"
+                    style="height: 180px; object-fit: cover;"
+                >
+                <p class="small mt-2">WiFi</p>
+            </div>
+
+        </div>
+
+        <!-- Tombol Pengajuan -->
+        {% if k.status == 'Tersedia' %}
+
+            <a
+                href="{{ url_for('ajukan', kamar_id=k.id) }}"
+                class="btn btn-primary"
+            >
+                Ajukan Sewa
+            </a>
+
+        {% else %}
+
+            <button class="btn btn-secondary" disabled>
+                Kamar Tidak Tersedia
+            </button>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
